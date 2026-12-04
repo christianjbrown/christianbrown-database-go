@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/christianjbrown/christianbrown-database-go/actions/workflows/ci.yml/badge.svg)](https://github.com/christianjbrown/christianbrown-database-go/actions/workflows/ci.yml) ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 
-Reads the shared `christianbrown` MySQL schema: the climate history the SmartThings and Met Office functions keep appending to, each sensor's latest reading, and the current weather. It's the Go twin of the read side of `christianbrown-database-orm-php`, minus the ORM, because Go is happier with plain `database/sql` 🙂
+Reads the shared `christianbrown` MySQL schema: the climate history the SmartThings and Met Office functions keep appending to, each sensor's latest reading, and the current weather. It's the Go twin of the read side of [christianbrown-database-orm-php](https://github.com/christianjbrown/christianbrown-database-orm-php), minus the ORM, because Go is happier with plain `database/sql` 🙂
 
 ## 🚀 Using it
 
@@ -36,6 +36,10 @@ A `unix_socket` wins over the host (that's how Cloud Run reaches Cloud SQL). Wit
 - `SQLClimateQueryRunner`: runs it and scans the rows.
 - `SQLSensorLister`: every sensor's latest temperature and humidity from `smartthings_sensors`, with when each came in.
 - `SQLCurrentWeatherReader`: the one `met_office_current` row the weather poller keeps overwriting, payload untouched, or `nil` before it has run.
+
+## 🏠 Who uses it
+
+[cloud-run-function-smart-home-go](https://github.com/christianjbrown/cloud-run-function-smart-home-go), the one request behind a smart home page.
 
 ## 🧪 Checks
 
