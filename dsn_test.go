@@ -4,6 +4,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-sql-driver/mysql"
 )
@@ -67,7 +68,7 @@ func (c stubConverter) Convert(string) (*mysql.Config, error) {
 }
 
 func TestOpenDoctrineDSN(t *testing.T) {
-	db, err := OpenDoctrineDSN(DoctrineDSNConverter{}, "mysql://user:pw@localhost/schema?unix_socket=/tmp/none.sock")
+	db, err := OpenDoctrineDSN(DoctrineDSNConverter{}, "mysql://user:pw@localhost/schema?unix_socket=/tmp/none.sock", PoolSettings{MaxIdleTime: time.Minute, MaxLifetime: time.Hour})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -76,7 +77,7 @@ func TestOpenDoctrineDSN(t *testing.T) {
 
 func TestOpenDoctrineDSNPassesOnAConversionError(t *testing.T) {
 	cause := errors.New("bad")
-	if _, err := OpenDoctrineDSN(stubConverter{err: cause}, ""); !errors.Is(err, cause) {
+	if _, err := OpenDoctrineDSN(stubConverter{err: cause}, "", PoolSettings{}); !errors.Is(err, cause) {
 		t.Fatalf("got %v", err)
 	}
 }
@@ -85,7 +86,7 @@ func TestOpenDoctrineDSNRefusesAConfigTheDriverRejects(t *testing.T) {
 	config := mysql.NewConfig()
 	config.TLSConfig = "no-such-registered-config"
 
-	if _, err := OpenDoctrineDSN(stubConverter{config: config}, ""); err == nil {
+	if _, err := OpenDoctrineDSN(stubConverter{config: config}, "", PoolSettings{}); err == nil {
 		t.Fatal("expected an error")
 	}
 }
